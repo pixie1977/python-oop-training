@@ -117,7 +117,6 @@ def check_auth(request: MethodRequest) -> bool:
 def method_handler(
         request: dict[str, Any],
         ctx: dict[str, Any],
-        settings: dict[str, Any],
 ) -> tuple[dict[str, Any], int]:
     """
     Обработчик метод-запросов. Маршрутизирует запросы по полю 'method'.
