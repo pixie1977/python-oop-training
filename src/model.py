@@ -1,7 +1,7 @@
 from abc import ABC
 from typing import Optional, Any, List, Callable
 
-from validators import create_validator_email, ValidationError, create_validator_type_str, \
+from src.validators import create_validator_email, ValidationError, create_validator_type_str, \
     create_validator_str_min_length, create_validator_str_max_length, create_validator_type_phone, \
     create_validator_date, create_validator_age, create_validator_gender, \
     create_validator_arguments, create_validator_ids, create_validator_not_empty_ids, create_validator_ids_element_type

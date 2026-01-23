@@ -11,9 +11,9 @@ from http.server import (
 )
 from typing import Any, Callable, Mapping
 
-from model import CharField, ArgumentsField, Field, OnlineScoreRequest, ClientsInterestsRequest
-from scoring import get_score, get_interests
-from validators import ValidationError
+from src.model import Field, CharField, OnlineScoreRequest, ClientsInterestsRequest, ArgumentsField
+from src.scoring import get_score, get_interests
+from src.validators import ValidationError
 
 
 class Gender(Enum):
@@ -117,6 +117,7 @@ def check_auth(request: MethodRequest) -> bool:
 def method_handler(
         request: dict[str, Any],
         ctx: dict[str, Any],
+        settings: dict[str, Any] = None,
 ) -> tuple[dict[str, Any], int]:
     """
     Обработчик метод-запросов. Маршрутизирует запросы по полю 'method'.
@@ -205,12 +206,9 @@ class MainHTTPHandler(BaseHTTPRequestHandler):
         request = None
 
         try:
-            data_bytes = self.rfile.read(int(self.headers["Content-Length"]))
-            data_string = data_bytes.decode("utf-8", errors='replace')
+            data_string = self.rfile.read(int(self.headers["Content-Length"]))
             request = json.loads(data_string)
-        except Exception as e:
-            logging.exception(f"Unexpected error: {e}")
-            code = BAD_REQUEST
+        except Exception:
             data_string = ""
 
         if request:
@@ -228,6 +226,8 @@ class MainHTTPHandler(BaseHTTPRequestHandler):
                     code = INTERNAL_ERROR
             else:
                 code = NOT_FOUND
+        else:
+            code = BAD_REQUEST
 
         self.send_response(code)
         self.send_header("Content-Type", "application/json")
